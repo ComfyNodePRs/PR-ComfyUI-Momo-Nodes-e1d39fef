@@ -66,45 +66,6 @@ RGB Mask Editor ✏️ → RGB Mask Splitter 🔀 → Conditioning (Set Mask) �
 
 ---
 
-## Project Structure
-
-```
-ComfyUI-Momo-Nodes/
-├── __init__.py          # Central registry (NODE_CONFIG pattern)
-├── nodes/
-│   ├── __init__.py
-│   └── rgb_mask_editor.py   # RGB Mask Editor + Splitter
-├── js/
-│   └── rgb_mask_editor.js   # Interactive canvas editor (frontend)
-├── pyproject.toml
-├── LICENSE
-└── README.md
-```
-
-### Adding new nodes
-
-1. Create a new file in `nodes/` (e.g., `nodes/my_node.py`)
-2. Define your node class(es) with the standard ComfyUI interface
-3. Import and register in `__init__.py`:
-
-```python
-try:
-    from .nodes.my_node import MyNode
-except ImportError as e:
-    logger.warning(f"MomoNodes: MyNode could not be imported. Error: {e}")
-    MyNode = None
-
-if MyNode is not None:
-    NODE_CONFIG["MyNode"] = {
-        "class": MyNode,
-        "name": "My Node 🚀",
-    }
-```
-
-If the node has a JS frontend component, add it to `js/`.
-
----
-
 ## License
 
 MIT

@@ -8,3 +8,7 @@ build/
 .env
 .venv/
 *.log
+
+# Internal notes — not for publishing
+CLAUDE.md
+.claude/
