@@ -23,6 +23,12 @@ except ImportError as e:
     RGBMaskEditor = None
     RGBMaskSplitter = None
 
+try:
+    from .nodes.conditioning_mask_combine_dynamic import ConditioningMaskCombineDynamic
+except ImportError as e:
+    logger.warning(f"MomoNodes: ConditioningMaskCombineDynamic could not be imported. Error: {e}")
+    ConditioningMaskCombineDynamic = None
+
 # ─────────────────────────────────────────────
 # NODE_CONFIG: central registry
 # ─────────────────────────────────────────────
@@ -42,6 +48,13 @@ if RGBMaskSplitter is not None:
     NODE_CONFIG["RGBMaskSplitter"] = {
         "class": RGBMaskSplitter,
         "name": "RGB Mask Splitter 🔀",
+    }
+
+# ── Conditioning Mask Combine (dynamic) ──
+if ConditioningMaskCombineDynamic is not None:
+    NODE_CONFIG["ConditioningMaskCombineDynamic"] = {
+        "class": ConditioningMaskCombineDynamic,
+        "name": "Conditioning Mask Combine (dynamic) 🎭",
     }
 
 # ── Add future nodes here ──
