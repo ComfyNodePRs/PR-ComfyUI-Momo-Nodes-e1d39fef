@@ -10,6 +10,8 @@ A growing collection of quality-of-life nodes focused on masking, visual editing
 
 ### RGB Mask Editor ✏️
 
+<img width="993" height="1046" alt="image" src="https://github.com/user-attachments/assets/215f3cba-e225-4bf1-8f42-a1578d5511d5" />
+
 An interactive visual editor for creating RGB color masks directly inside ComfyUI — with drag-and-drop shape manipulation, rotation, layers, and multiple shape types.
 
 **Features:**
@@ -26,9 +28,14 @@ An interactive visual editor for creating RGB color masks directly inside ComfyU
 
 ### RGB Mask Splitter 🔀
 
+<img width="762" height="1100" alt="image" src="https://github.com/user-attachments/assets/0635d6a6-412f-47da-8db4-43da1300caa0" />
+
+
 Companion node that splits an RGB mask image into separate masks by color matching with configurable tolerance. Useful for applying different conditioning/prompts to each color region.
 
 ### Conditioning Mask Combine (dynamic) 🎭
+
+<img width="561" height="611" alt="image" src="https://github.com/user-attachments/assets/545a36e9-1211-4fdc-9843-ed76fcb3c0fd" />
 
 Combines multiple `(positive, negative, mask)` triplets into a single positive/negative conditioning pair — a drop-in replacement for chains of native *Conditioning (Set Mask)* + *Conditioning (Combine)* nodes.
 
