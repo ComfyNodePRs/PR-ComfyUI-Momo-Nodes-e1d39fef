@@ -28,6 +28,16 @@ An interactive visual editor for creating RGB color masks directly inside ComfyU
 
 Companion node that splits an RGB mask image into separate masks by color matching with configurable tolerance. Useful for applying different conditioning/prompts to each color region.
 
+### Conditioning Mask Combine (dynamic) 🎭
+
+Combines multiple `(positive, negative, mask)` triplets into a single positive/negative conditioning pair — a drop-in replacement for chains of native *Conditioning (Set Mask)* + *Conditioning (Combine)* nodes.
+
+**Features:**
+- Dynamic triplets: the node starts with one slot and automatically reveals the next one each time you connect an input (up to 10)
+- Per-triplet `mask_strength` and `set_cond_area` (`default` / `mask bounds`) — no shared settings
+- Incomplete triplets are skipped silently, so unused slots never block the workflow
+- Pairs naturally with **RGB Mask Splitter** for regional prompting
+
 ---
 
 ## Installation
@@ -54,7 +64,7 @@ Find all nodes under the **MomoNodes/** category in the right-click node menu.
 ### RGB Mask Editor workflow
 
 ```
-RGB Mask Editor ✏️ → RGB Mask Splitter 🔀 → Conditioning (Set Mask) → KSampler
+RGB Mask Editor ✏️ → RGB Mask Splitter 🔀 → Conditioning Mask Combine (dynamic) 🎭 → KSampler
 ```
 
 1. Add **RGB Mask Editor** node, set width/height/background color
@@ -62,7 +72,8 @@ RGB Mask Editor ✏️ → RGB Mask Splitter 🔀 → Conditioning (Set Mask) �
 3. Draw shapes with different colors for different regions
 4. Apply & Close to save
 5. Connect to **RGB Mask Splitter** to extract individual masks per color
-6. Use each mask with different conditioning for regional prompting
+6. Feed each mask together with its own positive/negative conditioning into **Conditioning Mask Combine (dynamic)** — new triplets appear as you connect
+7. Pipe the combined positive/negative into your KSampler
 
 ---
 
