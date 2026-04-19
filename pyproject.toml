@@ -1,0 +1,10 @@
+[project]
+name = "comfyui-momo-nodes"
+description = "Custom nodes for ComfyUI by Momo."
+version = "1.0.0"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["Pillow", "torch", "numpy"]
+
+[project.urls]
+Repository = "https://github.com/Phykrex/ComfyUI-Momo-Nodes"
